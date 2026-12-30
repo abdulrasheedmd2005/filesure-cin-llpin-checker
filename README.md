@@ -2,7 +2,7 @@
 
 A client-side Indian **Corporate Identity Number (CIN)** and **Limited Liability Partnership Identification Number (LLPIN)** format validator and segment decoder, designed as a minimal financial and compliance utility inspired by [FileSure's](https://www.filesure.in) design language.
 
-> **Independent Assessment Prototype:** This project is **not** officially endorsed by FileSure India Private Limited or the Ministry of Corporate Affairs (MCA). Format validation runs locally in your browser and does **not** verify live company existence, active/strike-off status, or filing compliance on MCA21.
+> **Independent Assessment Prototype:** This project is **not** officially endorsed by FileSure India Private Limited or the Ministry of Corporate Affairs (MCA). Format validation runs locally in  browser and does **not** verify live company existence, active/strike-off status, or filing compliance on MCA21.
 
 ---
 
