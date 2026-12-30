@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  /* FileSure-inspired palette extracted from filesure.in design language */
+  --fs-brand: #a860b9;
+  --fs-brand-hover: #864d94;
+  --fs-brand-tint: #f6eff8;
+  --fs-brand-soft: #f2e7f5;
+  --fs-brand-border: #e4cee9;
+
+  --fs-rust: #9a4f06;
+  --fs-rust-dot: #e07000;
+  --fs-rust-tint: #fff6ed;
+  --fs-rust-border: #f2e6da;
+
+  --fs-ink: #192839;
+  --fs-body: #323232;
+  --fs-secondary: #545454;
+  --fs-muted: #5c616c;
+  --fs-dark-bg: #0a0d12;
+  --fs-dark-text: #e2e8f0;
+  --fs-dark-muted: #b1bdca;
+
+  --fs-bg: #ffffff;
+  --fs-surface: #fafafa;
+  --fs-surface-alt: #f9fafb;
+  --fs-border: #e5e7eb;
+  --fs-border-input: #d1d5db;
+
+  --fs-success: #15803d;
+  --fs-success-bg: #ecfdf3;
+  --fs-success-border: #bbf7d0;
+
+  --fs-warning: #9a3412;
+  --fs-warning-bg: #fff6ed;
+  --fs-warning-border: #fed7aa;
+
+  --fs-error: #b91c1c;
+  --fs-error-bg: #fef2f2;
+  --fs-error-border: #fecaca;
+
+  --font-sans: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--fs-ink);
+    background-color: var(--fs-bg);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--fs-brand);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-id {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle restrained dot grid echoing FileSure's free-tool header strip */
+.fs-subtle-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(#e4cee9 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+.shadow-fs-card {
+  box-shadow: 0 2px 14px 0 rgba(16, 24, 40, 0.04);
+}
