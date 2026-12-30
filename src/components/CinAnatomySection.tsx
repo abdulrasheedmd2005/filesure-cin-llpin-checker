@@ -101,7 +101,24 @@ export function CinAnatomySection() {
                   key={part.label}
                   type="button"
                   role="tab"
+                  id={`cin-tab-${idx}`}
+                  aria-controls="cin-segment-panel"
                   aria-selected={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onKeyDown={(event) => {
+                    const count = CIN_PARTS.length;
+                    let next: number;
+                    switch (event.key) {
+                      case 'ArrowRight': next = (idx + 1) % count; break;
+                      case 'ArrowLeft': next = (idx + count - 1) % count; break;
+                      case 'Home': next = 0; break;
+                      case 'End': next = count - 1; break;
+                      default: return;
+                    }
+                    event.preventDefault();
+                    setActiveIdx(next);
+                    document.getElementById(`cin-tab-${next}`)?.focus();
+                  }}
                   onClick={() => setActiveIdx(idx)}
                   className={`cursor-pointer rounded-[8px] border px-3 py-2 text-left transition-all ${part.swatch} ${
                     selected ? 'ring-2 ring-[#864d94] ring-offset-1' : 'opacity-85 hover:opacity-100'
@@ -118,7 +135,13 @@ export function CinAnatomySection() {
             })}
           </div>
 
-          <div className="mt-3 rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-[13px]">
+          <div
+            id="cin-segment-panel"
+            role="tabpanel"
+            aria-labelledby={`cin-tab-${activeIdx}`}
+            tabIndex={0}
+            className="mt-3 rounded-[10px] border border-[#e5e7eb] bg-white px-4 py-3 text-[13px]"
+          >
             <p className="font-semibold text-[#192839]">
               {active.label}{' '}
               <span className="ml-1 font-normal text-[#5c616c]">(positions {active.pos})</span>

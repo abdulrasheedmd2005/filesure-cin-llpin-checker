@@ -338,6 +338,14 @@ describe('Filtering & CSV/TSV export security', () => {
     expect(sanitizeCsvCell('AAC-4362')).toBe('"AAC-4362"');
   });
 
+  it.each(['=', '+', '-', '@', '＝', '\u200b='])('protects %s in both exports', (prefix) => {
+    const formula = prefix + '1+2';
+    const { items } = validateBatch(' \t' + formula, REF_YEAR);
+    expect(resultsToCsv(items)).toContain('"\'' + ' \t' + formula + '","\'' + formula + '"');
+    expect(resultsToTsv(items).split('\n')[1]?.split('\t').slice(0, 2))
+      .toEqual(["'  " + formula, "'" + formula]);
+  });
+
   it('exports RFC-4180 CSV and TSV including headers and non-encoded LLPIN labels', () => {
     const batch = validateBatch('AAC-4362\n=EVIL()', REF_YEAR);
     const csv = resultsToCsv(batch.items);

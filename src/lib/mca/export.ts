@@ -1,12 +1,13 @@
 import type { ResultFilter, ValidationResult } from './types';
 
-/**
- * Protects spreadsheet users against CSV formula injection (CWE-1236)
- * by prefixing leading =, +, -, @, \t, or \r characters with a single quote.
- */
+// Spreadsheets may ignore whitespace and invisible characters before a formula.
+function protectSpreadsheetCell(value: string): string {
+  const unsafe = /^[\t\r\n]|^[\s\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]/u.test(value);
+  return unsafe ? `'${value}` : value;
+}
+
 export function sanitizeCsvCell(value: string): string {
-  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-  const escaped = safe.replace(/"/g, '""');
+  const escaped = protectSpreadsheetCell(value).replace(/"/g, '""');
   return `"${escaped}"`;
 }
 
@@ -86,7 +87,7 @@ export function resultsToTsv(items: readonly ValidationResult[]): string {
       item.registrationNumber,
       item.errors.map((e) => e.message).join('; '),
     ]
-      .map((c) => c.replace(/[\t\r\n]+/g, ' '))
+      .map((c) => protectSpreadsheetCell(c.replace(/[\t\r\n]+/g, ' ')))
       .join('\t'),
   );
 

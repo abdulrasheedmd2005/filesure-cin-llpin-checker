@@ -37,8 +37,8 @@ export default function App() {
     setBatch(validateBatch(SAMPLE_BATCH_INPUT));
   };
 
-  const handleClear = () => {
-    setInputValue('');
+  const handleInputChange = (value: string) => {
+    setInputValue(value);
     setInputNotice(null);
     setBatch(null);
   };
@@ -88,10 +88,10 @@ export default function App() {
         <div className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-6 sm:pt-7">
           <InputPanel
             value={inputValue}
-            onChange={setInputValue}
+            onChange={handleInputChange}
             onSubmit={() => handleCheck()}
             onLoadSample={handleLoadSample}
-            onClear={handleClear}
+            onClear={() => handleInputChange('')}
             inputNotice={inputNotice}
           />
 

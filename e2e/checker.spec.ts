@@ -76,10 +76,45 @@ test.describe('CIN & LLPIN Checker E2E', () => {
     });
   });
 
+  test('edits invalidate results and notices until the next check', async ({ page }) => {
+    const check = page.getByRole('button', { name: 'Check identifiers' });
+    const input = page.getByLabel('Enter CINs and LLPINs');
+    await check.click();
+    await input.fill('AAC-4362');
+    await expect(page.getByRole('status')).toHaveCount(0);
+    await check.click();
+    await expect(page.getByTestId('stat-valid')).toHaveText('1');
+    await input.fill('broken');
+    await expect(page.getByTestId('stat-total')).toHaveCount(0);
+    await expect(page.getByLabel('Search results')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Export CSV' })).toHaveCount(0);
+    await check.click();
+    await expect(page.getByTestId('stat-invalid')).toHaveText('1');
+  });
+
+  test('CIN tabs move focus and selection together', async ({ page }) => {
+    await page.getByRole('button', { name: /CIN Anatomy/i }).click();
+    await page.keyboard.press('Tab');
+    const tabs = page.getByRole('tab');
+    await expect(tabs.first()).toBeFocused();
+    for (const [key, index] of [
+      ['ArrowLeft', 5], ['ArrowRight', 0], ['End', 5], ['Home', 0], ['ArrowRight', 1],
+    ] as const) {
+      await page.keyboard.press(key);
+      await expect(tabs.nth(index)).toBeFocused();
+      await expect(tabs.nth(index)).toHaveAttribute('aria-selected', 'true');
+      await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', `cin-tab-${index}`);
+    }
+    await expect(page.getByRole('tabpanel')).toContainText('Industry Code');
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('tabpanel')).toBeFocused();
+  });
+
   test('verifies zero unintended horizontal overflow across mobile and desktop', async ({ page }) => {
     await page.getByRole('button', { name: 'Try sample data' }).click();
 
-    for (const width of [320, 390, 768, 1280]) {
+    await page.getByRole('button', { name: /CIN Anatomy/i }).click();
+    for (const width of [320, 360, 390, 768, 1280, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       const overflow = await page.evaluate(() => {
         return document.documentElement.scrollWidth > window.innerWidth + 1;
